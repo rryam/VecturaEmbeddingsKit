@@ -58,4 +58,29 @@ struct SwiftEmbedderIntegrationTests {
       "Expected downloaded model cache under \(downloadedModelRoot.path())"
     )
   }
+
+  @Test(
+    "NomicBert embeddings preserve the model dimension",
+    .enabled(if: ProcessInfo.processInfo.environment["VECTURA_NOMIC_MODEL_DIRECTORY"] != nil)
+  )
+  func nomicBertEmbeddingsPreserveModelDimension() async throws {
+    let modelDirectory = try #require(ProcessInfo.processInfo.environment["VECTURA_NOMIC_MODEL_DIRECTORY"])
+    let embedder: any VecturaEmbedder = SwiftEmbedder(
+      modelSource: .folder(
+        URL(filePath: modelDirectory, directoryHint: .isDirectory),
+        type: .nomicBert
+      )
+    )
+    let dimension = try await embedder.dimension
+    let texts = [
+      "A short sentence.",
+      "A longer sentence exercises attention masking across multiple tokens.",
+    ]
+
+    let batchEmbeddings = try await embedder.embed(texts: texts)
+    #expect(batchEmbeddings.map(\.count) == [dimension, dimension])
+
+    let singleEmbedding = try await embedder.embed(text: texts[0])
+    #expect(singleEmbedding.count == dimension)
+  }
 }
