@@ -192,7 +192,7 @@ extension SwiftEmbedder: VecturaEmbedder {
           truncateDimension: staticTruncateDimension
         )
       } else if let nomicBert = nomicBertModel {
-        let testEmbedding = try nomicBert.encode("test")
+        let testEmbedding = try nomicBert.encode("test", postProcess: .meanPool)
         guard let lastDim = testEmbedding.shape.last else {
           throw VecturaError.invalidInput(
             "Could not determine NomicBert model dimension from shape \(testEmbedding.shape)"
@@ -264,7 +264,7 @@ extension SwiftEmbedder: VecturaEmbedder {
         truncateDimension: staticTruncateDimension
       )
     } else if let nomicBert = nomicBertModel {
-      embeddingsTensor = try nomicBert.batchEncode(texts)
+      embeddingsTensor = try nomicBert.batchEncode(texts, postProcess: .meanPool)
     } else if let modernBert = modernBertModel {
       embeddingsTensor = try modernBert.batchEncode(texts, postProcess: .meanPool)
     } else if let roberta = robertaModel {
@@ -308,7 +308,7 @@ extension SwiftEmbedder: VecturaEmbedder {
         truncateDimension: staticTruncateDimension
       )
     } else if let nomicBert = nomicBertModel {
-      embeddingTensor = try nomicBert.encode(text)
+      embeddingTensor = try nomicBert.encode(text, postProcess: .meanPool)
     } else if let modernBert = modernBertModel {
       embeddingTensor = try modernBert.encode(text, postProcess: .meanPool)
     } else if let roberta = robertaModel {
