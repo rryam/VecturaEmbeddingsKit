@@ -24,7 +24,7 @@ let package = Package(
   ],
   dependencies: [
     .package(url: "https://github.com/rryam/VecturaKit.git", from: "6.0.0"),
-    .package(url: "https://github.com/jkrukowski/swift-embeddings.git", from: "0.0.26"),
+    .package(url: "https://github.com/jkrukowski/swift-embeddings.git", "0.0.26"..<"0.1.0"),
     .package(url: "https://github.com/apple/swift-argument-parser.git", from: "1.4.0"),
     .package(url: "https://github.com/huggingface/swift-transformers.git", from: "1.1.2"),
   ],
