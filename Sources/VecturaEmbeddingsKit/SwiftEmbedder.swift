@@ -247,6 +247,10 @@ extension SwiftEmbedder: VecturaEmbedder {
   /// - Returns: An array of embedding vectors, one for each input text.
   /// - Throws: An error if embedding generation fails.
   public func embed(texts: [String]) async throws -> [[Float]] {
+    guard !texts.isEmpty else {
+      return []
+    }
+
     try await ensureModelLoaded()
 
     let embeddingsTensor: MLTensor
