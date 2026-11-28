@@ -47,6 +47,19 @@ struct SwiftEmbedderResolutionTests {
     #expect(resolved.description == source.description)
   }
 
+  @Test("Empty batches return without loading a local model")
+  func emptyBatchReturnsWithoutLoadingLocalModel() async throws {
+    let missingModelFolder = URL(filePath: NSTemporaryDirectory())
+      .appending(path: "VecturaEmptyBatch-\(UUID().uuidString).model2vec")
+    let embedder: any VecturaEmbedder = SwiftEmbedder(
+      modelSource: .folder(missingModelFolder, type: .model2vec)
+    )
+
+    let embeddings = try await embedder.embed(texts: [])
+
+    #expect(embeddings.isEmpty)
+  }
+
   @Test("ID source resolves to downloaded folder when cache directory is set")
   func idSourceResolvesToDownloadedFolderWithCacheDirectory() async throws {
     let cacheDirectory = URL(filePath: "/tmp/vectura-cache-\(UUID().uuidString)")
